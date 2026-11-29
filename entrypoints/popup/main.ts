@@ -5,6 +5,7 @@ import { getMessage, localize } from '../../utils/i18n';
 import { normalizeClipboardText, previewClipboardText } from '../../utils/clipboard';
 import { openSearch } from '../../utils/open-search';
 import { requiredElement } from '../../utils/dom';
+import { siteFavicon } from '../../utils/site-favicon';
 import './style.css';
 
 const closeButton = requiredElement<HTMLButtonElement>(document, '#close');
@@ -41,7 +42,15 @@ function showSites(sites: Site[], query: string, openIn: OpenIn, tab?: Browser.t
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = site.name;
+    const favicon = siteFavicon(site.url);
+    if (favicon) {
+      const icon = document.createElement('img');
+      icon.className = 'site-icon';
+      icon.alt = '';
+      icon.src = `/${favicon}`;
+      button.append(icon);
+    }
+    button.append(site.name);
     button.addEventListener('click', async () => {
       try {
         await openSearch(searchUrl(site.url, query), openIn, false, tab);

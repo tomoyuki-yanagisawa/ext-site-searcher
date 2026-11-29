@@ -107,6 +107,13 @@ body {
   background: var(--hover);
 }
 
+.site-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
+}
+
 .menu button:focus-visible,
 .menu-footer button:focus-visible {
   outline: 2px solid Highlight;
