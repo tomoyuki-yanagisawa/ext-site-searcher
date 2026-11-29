@@ -3,11 +3,13 @@ import { getSettings, type Site } from '../utils/settings';
 import { searchUrl } from '../utils/search-url';
 import { getMessage } from '../utils/i18n';
 import { openSearch } from '../utils/open-search';
+import { siteFavicon } from '../utils/site-favicon';
 
 // ビルド対象ブラウザに基づく機能対応。ブラウザ名ではなく、提供される機能で分岐する。
 // いずれも Firefox のみが提供する。
 const supportsLinkText = import.meta.env.BROWSER === 'firefox';
 const supportsMenuClickButton = import.meta.env.BROWSER === 'firefox';
+const supportsContextMenuIcons = import.meta.env.BROWSER === 'firefox';
 
 const MENU_ROOT_PREFIX = 'site-search-';
 const MENU_OPTIONS_SUFFIX = '-options';
@@ -19,7 +21,10 @@ const MENU_TITLES = {
   link: 'menuSearchLink',
 } as const;
 
-type MenuItem = Browser.contextMenus.CreateProperties;
+type MenuItem = Browser.contextMenus.CreateProperties & {
+  /** Firefox のサブメニュー項目のみ */
+  icons?: Record<number, string>;
+};
 type MenuContext = keyof typeof MENU_TITLES;
 type FirefoxClickInfo = Browser.contextMenus.OnClickData & {
   /** Firefox のみ */
@@ -72,11 +77,13 @@ async function createSiteMenu(context: MenuContext, sites: Site[]): Promise<void
   });
 
   for (const [index, site] of sites.entries()) {
+    const favicon = supportsContextMenuIcons ? siteFavicon(site.url) : undefined;
     await createMenuItem({
       id: `${SITE_MENU_PREFIX}${context}-${index}`,
       parentId: rootId,
       title: site.name,
       contexts,
+      ...(favicon ? { icons: { 32: favicon } } : {}),
     });
   }
 

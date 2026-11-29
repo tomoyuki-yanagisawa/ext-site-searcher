@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-type Menu = { id: string; title?: string; contexts?: string[] };
+type Menu = { id: string; title?: string; contexts?: string[]; icons?: Record<number, string> };
 type Click = (info: { menuItemId: string | number; selectionText?: string; linkText?: string; button?: number }, tab?: { id?: number; index: number; windowId: number }) => Promise<void>;
 
 const google = { name: 'Google', url: 'https://google.com/search?q={query}' };
@@ -93,6 +93,16 @@ describe('background menus', () => {
     await startBrowser('chrome');
     expect(menus.some((menu) => menu.id === 'site-search-link')).toBe(false);
     expect(menus.every((menu) => menu.contexts?.length === 1 && menu.contexts[0] === 'selection')).toBe(true);
+    expect(menus.every((menu) => !('icons' in menu))).toBe(true);
+  });
+
+  it('adds bundled favicons only to supported Firefox site items in both menus', () => {
+    const googleItems = menus.filter((menu) => menu.title === 'Google');
+    expect(googleItems).toHaveLength(2);
+    for (const menu of googleItems) {
+      expect(menu.icons).toEqual({ 32: 'favicons/google.png' });
+    }
+    expect(menus.filter((menu) => 'icons' in menu)).toEqual(googleItems);
   });
 
   it('creates distinct menu IDs for duplicate sites', async () => {
