@@ -45,7 +45,6 @@ function showSites(sites: Site[], query: string, openIn: OpenIn, tab?: Browser.t
     const favicon = siteFavicon(site.url);
     if (favicon) {
       const icon = document.createElement('img');
-      icon.className = 'site-icon';
       icon.alt = '';
       icon.src = `/${favicon}`;
       button.append(icon);

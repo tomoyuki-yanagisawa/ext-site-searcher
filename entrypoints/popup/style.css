@@ -18,7 +18,7 @@ body {
   line-height: 1.5;
 }
 
-.popup-header {
+header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,11 +27,14 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-.popup-title {
+header h1 {
+  margin: 0;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 
-.popup-close {
+header button {
   display: grid;
   place-items: center;
   width: 1.75rem;
@@ -47,24 +50,24 @@ body {
   cursor: pointer;
 }
 
-.popup-close:hover {
+header button:hover {
   background: var(--hover);
   color: CanvasText;
 }
 
-.popup-close:focus-visible {
+header button:focus-visible {
   outline: 2px solid Highlight;
   outline-offset: -2px;
 }
 
-.label {
+header + p {
   margin: 0.75rem 1rem 0.25rem;
   color: GrayText;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-.preview {
+output {
   display: -webkit-box;
   overflow: hidden;
   margin: 0 1rem 0.75rem;
@@ -79,18 +82,40 @@ body {
   -webkit-line-clamp: 2;
 }
 
-.preview[hidden] {
+output[hidden] {
   display: none;
 }
 
-.menu {
+p[role="status"] {
+  margin: 0 1rem 0.75rem;
+  padding: 0.75rem 0.625rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.375rem;
+  color: GrayText;
+  text-align: center;
+}
+
+p[role="status"][data-error] {
+  color: ActiveText;
+}
+
+body > div {
+  padding: 0 0.5rem;
+}
+
+ul {
   margin: 0;
   padding: 0 0.5rem;
   list-style: none;
 }
 
-.menu button,
-.menu-footer button {
+footer {
+  padding: 0 0.5rem 0.5rem;
+}
+
+ul button,
+footer button,
+body > div button {
   width: 100%;
   padding: 0.5rem 0.625rem;
   border: 0;
@@ -102,20 +127,22 @@ body {
   cursor: pointer;
 }
 
-.menu button:hover,
-.menu-footer button:hover {
+ul button:hover,
+footer button:hover,
+body > div button:hover {
   background: var(--hover);
 }
 
-.site-icon {
+ul button > img {
   width: 1rem;
   height: 1rem;
   margin-inline-end: 0.5rem;
   vertical-align: middle;
 }
 
-.menu button:focus-visible,
-.menu-footer button:focus-visible {
+ul button:focus-visible,
+footer button:focus-visible,
+body > div button:focus-visible {
   outline: 2px solid Highlight;
   outline-offset: -2px;
 }
@@ -124,21 +151,4 @@ hr {
   margin: 0.5rem 0.75rem;
   border: 0;
   border-top: 1px solid var(--border);
-}
-
-.menu-footer {
-  padding: 0 0.5rem 0.5rem;
-}
-
-.empty {
-  margin: 0 1rem 0.75rem;
-  padding: 0.75rem 0.625rem;
-  border: 1px dashed var(--border);
-  border-radius: 0.375rem;
-  color: GrayText;
-  text-align: center;
-}
-
-.empty[data-error] {
-  color: ActiveText;
 }

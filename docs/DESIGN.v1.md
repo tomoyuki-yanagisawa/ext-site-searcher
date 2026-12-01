@@ -164,6 +164,7 @@ Chrome・Firefox 共通で、テキスト選択時に次のメニューを表示
 ├── entrypoints/
 │   ├── background.ts
 │   ├── options/
+│   │   ├── base.css
 │   │   ├── index.html
 │   │   ├── main.ts
 │   │   └── style.css
