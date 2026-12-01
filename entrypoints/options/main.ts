@@ -2,6 +2,7 @@ import { getSettings, normalizeOpenIn, saveSettings, type Site } from '../../uti
 import { validateSite } from '../../utils/search-url';
 import { getMessage, localize } from '../../utils/i18n';
 import { requiredElement } from '../../utils/dom';
+import './base.css';
 import './style.css';
 
 const form = requiredElement<HTMLFormElement>(document, '#site-form');
@@ -25,9 +26,11 @@ function updateRowState(): void {
   });
 }
 
-function showMessage(text: string, isError = false): void {
+type StatusState = '' | 'success' | 'error';
+
+function showMessage(text: string, state: StatusState = ''): void {
   message.textContent = text;
-  message.toggleAttribute('data-error', isError);
+  message.dataset.state = state;
 }
 
 function setDirty(dirty: boolean): void {
@@ -39,8 +42,8 @@ function appendRow(site: Site = { name: '', url: '' }): HTMLLIElement {
   if (!(row instanceof HTMLLIElement)) {
     throw new Error('site-row template is missing');
   }
-  requiredElement<HTMLInputElement>(row, '.site-name').value = site.name;
-  requiredElement<HTMLInputElement>(row, '.site-url').value = site.url;
+  requiredElement<HTMLInputElement>(row, 'input[name="name"]').value = site.name;
+  requiredElement<HTMLInputElement>(row, 'input[name="url"]').value = site.url;
   sitesContainer.append(row);
   return row;
 }
@@ -69,13 +72,13 @@ form.addEventListener('submit', async (event) => {
   const sites: Site[] = [];
 
   for (const [index, row] of rows.entries()) {
-    const nameInput = requiredElement<HTMLInputElement>(row, '.site-name');
-    const urlInput = requiredElement<HTMLInputElement>(row, '.site-url');
+    const nameInput = requiredElement<HTMLInputElement>(row, 'input[name="name"]');
+    const urlInput = requiredElement<HTMLInputElement>(row, 'input[name="url"]');
     const site = { name: nameInput.value, url: urlInput.value };
     const error = validateSite(site);
 
     if (error) {
-      showMessage(getMessage('rowError', [String(index + 1), getMessage(error)]), true);
+      showMessage(getMessage('rowError', [String(index + 1), getMessage(error)]), 'error');
       (nameInput.value.trim() ? urlInput : nameInput).focus();
       return;
     }
@@ -90,10 +93,10 @@ form.addEventListener('submit', async (event) => {
     const openIn = normalizeOpenIn(openInSelected?.value);
     await saveSettings({ sites, openIn, copyQuery: copyQueryInput.checked });
     setDirty(false);
-    showMessage(getMessage('saved'));
+    showMessage(getMessage('saved'), 'success');
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    showMessage(getMessage('saveFailed', detail), true);
+    showMessage(getMessage('saveFailed', detail), 'error');
   }
 });
 
@@ -143,5 +146,5 @@ loadSettings().catch((error: unknown) => {
   });
   form.inert = false;
   const detail = error instanceof Error ? error.message : String(error);
-  showMessage(getMessage('loadFailed', detail), true);
+  showMessage(getMessage('loadFailed', detail), 'error');
 });

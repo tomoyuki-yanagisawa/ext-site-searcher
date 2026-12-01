@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Search site settings - design sample</title>
+    <link rel="stylesheet" href="../entrypoints/options/base.css" />
     <link rel="stylesheet" href="../entrypoints/options/style.css" />
   </head>
   <body>
     <header>
       <h1>Search site settings</h1>
-      <p class="hint">Add sites to search from the context menu.</p>
+      <p>Add sites to search from the context menu.</p>
     </header>
 
     <main>
@@ -36,44 +37,38 @@
             <input id="copy-query" type="checkbox" />
             <span>Copy the search text to the clipboard</span>
           </label>
-          <p class="hint">This replaces the current clipboard contents.</p>
+          <p>This replaces the current clipboard contents.</p>
         </fieldset>
 
         <fieldset>
           <legend>Search sites</legend>
-          <p class="hint">{query} is replaced with the selected text.</p>
+          <p>{query} is replaced with the selected text.</p>
 
           <ol id="sites">
-            <li class="site-row">
-              <input class="site-name" type="text" value="Google" aria-label="Name" />
-              <input class="site-url" type="text" value="https://www.google.com/search?q={query}" aria-label="Search URL" />
-              <div class="row-actions">
-                <button type="button" aria-label="Move up" disabled>↑</button>
-                <button type="button" aria-label="Move down">↓</button>
-                <button type="button">Delete</button>
-              </div>
+            <li>
+              <input type="text" name="name" value="Google" aria-label="Name" />
+              <input type="text" name="url" value="https://www.google.com/search?q={query}" aria-label="Search URL" />
+              <button type="button" aria-label="Move up" disabled>↑</button>
+              <button type="button" aria-label="Move down">↓</button>
+              <button type="button">Delete</button>
             </li>
-            <li class="site-row">
-              <input class="site-name" type="text" value="Wikipedia" aria-label="Name" />
-              <input class="site-url" type="text" value="https://ja.wikipedia.org/w/index.php?search={query}" aria-label="Search URL" />
-              <div class="row-actions">
-                <button type="button" aria-label="Move up">↑</button>
-                <button type="button" aria-label="Move down">↓</button>
-                <button type="button">Delete</button>
-              </div>
+            <li>
+              <input type="text" name="name" value="Wikipedia" aria-label="Name" />
+              <input type="text" name="url" value="https://ja.wikipedia.org/w/index.php?search={query}" aria-label="Search URL" />
+              <button type="button" aria-label="Move up">↑</button>
+              <button type="button" aria-label="Move down">↓</button>
+              <button type="button">Delete</button>
             </li>
-            <li class="site-row">
-              <input class="site-name" type="text" value="GitHub" aria-label="Name" />
-              <input class="site-url" type="text" value="https://github.com/search?q={query}" aria-label="Search URL" />
-              <div class="row-actions">
-                <button type="button" aria-label="Move up">↑</button>
-                <button type="button" aria-label="Move down" disabled>↓</button>
-                <button type="button">Delete</button>
-              </div>
+            <li>
+              <input type="text" name="name" value="GitHub" aria-label="Name" />
+              <input type="text" name="url" value="https://github.com/search?q={query}" aria-label="Search URL" />
+              <button type="button" aria-label="Move up">↑</button>
+              <button type="button" aria-label="Move down" disabled>↓</button>
+              <button type="button">Delete</button>
             </li>
           </ol>
 
-          <p id="empty" class="hint" hidden>No search sites yet. Use Add site to add one.</p>
+          <p id="empty" hidden>No search sites yet. Use Add site to add one.</p>
 
           <button id="add" type="button">＋ Add site</button>
         </fieldset>

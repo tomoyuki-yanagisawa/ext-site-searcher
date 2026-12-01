@@ -90,9 +90,9 @@ Chrome・Firefox 共通で、テキスト選択時に次のメニューを表示
 - 入力中は保存せず、「保存」でまとめて永続化する。設定の読み込み完了までは操作できない。
 - 変更があるまで「保存」は無効。保存に成功すると再度無効にする。
 - 保存結果または入力エラーを画面に表示する。
-- HTML はクラスでレイアウトし、フォーム部品はOS / ブラウザ標準の見た目をそのまま使う。
+- HTML はレイアウト用のクラスを使わず、要素と属性（`fieldset`、`ol`、`li`、`[data-state]` など）で組み、フォーム部品はOS / ブラウザ標準の見た目をそのまま使う。
 - 色はシステムカラー、余白と文字サイズは rem を使い、ブラウザの設定に追従させる。文字サイズの基準は 0.875rem とする。
-- CSSは `options/style.css` に記述し、`options/main.ts` から import する。
+- CSS は共通の `options/base.css` とプロジェクト固有の `options/style.css` に分け、`options/main.ts` から base → style の順に import する。
 
 #### 3.1.4 URLテンプレート
 
@@ -198,7 +198,8 @@ Chrome・Firefox 共通で、テキスト選択時に次のメニューを表示
 | `entrypoints/background.ts` | メニュー作成、検索処理、設定変更の反映 |
 | `entrypoints/options/index.html` | 設定画面のマークアップ |
 | `entrypoints/options/main.ts` | 追加・編集・削除・バリデーション・保存 |
-| `entrypoints/options/style.css` | 設定画面のスタイル（OS / ブラウザ標準に寄せる） |
+| `entrypoints/options/base.css` | 設定画面の共通スタイル（クラスなし、OS / ブラウザ標準に寄せる） |
+| `entrypoints/options/style.css` | 設定画面のプロジェクト固有スタイル |
 | `entrypoints/popup/index.html` | ツールバー popup のマークアップ |
 | `entrypoints/popup/main.ts` | クリップボードの読み取りと検索メニューの表示 |
 | `entrypoints/popup/style.css` | ツールバー popup のスタイル |
