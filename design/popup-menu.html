@@ -16,81 +16,81 @@
       <section class="variant">
         <h2>Clipboard text</h2>
         <div class="popup">
-          <header class="popup-header">
-            <span class="popup-title">Site Search</span>
-            <button class="popup-close" type="button" aria-label="Close">×</button>
+          <header>
+            <h1>Site Search</h1>
+            <button type="button" aria-label="Close">×</button>
           </header>
 
-          <p class="label">Search with clipboard contents</p>
-          <p class="preview">“The quick brown fox jumps over the lazy dog.”</p>
+          <p>Search with clipboard contents</p>
+          <output>“The quick brown fox jumps over the lazy dog.”</output>
 
-          <ul class="menu">
-            <li><button type="button"><img class="site-icon" src="../public/favicons/google.png" alt="">Google</button></li>
-            <li><button type="button"><img class="site-icon" src="../public/favicons/wikipedia.png" alt="">Wikipedia</button></li>
-            <li><button type="button"><img class="site-icon" src="../public/favicons/github.png" alt="">GitHub</button></li>
+          <ul>
+            <li><button type="button"><img src="../public/favicons/google.png" alt="">Google</button></li>
+            <li><button type="button"><img src="../public/favicons/wikipedia.png" alt="">Wikipedia</button></li>
+            <li><button type="button"><img src="../public/favicons/github.png" alt="">GitHub</button></li>
           </ul>
 
           <hr />
-          <div class="menu-footer">
+          <footer>
             <button type="button">Settings</button>
-          </div>
+          </footer>
         </div>
       </section>
 
       <section class="variant">
         <h2>Empty clipboard</h2>
         <div class="popup">
-          <header class="popup-header">
-            <span class="popup-title">Site Search</span>
-            <button class="popup-close" type="button" aria-label="Close">×</button>
+          <header>
+            <h1>Site Search</h1>
+            <button type="button" aria-label="Close">×</button>
           </header>
 
-          <p class="label">Search with clipboard contents</p>
-          <p class="empty">The clipboard has no text.</p>
+          <p>Search with clipboard contents</p>
+          <p role="status">The clipboard has no text.</p>
 
           <hr />
-          <div class="menu-footer">
+          <footer>
             <button type="button">Settings</button>
-          </div>
+          </footer>
         </div>
       </section>
 
       <section class="variant">
         <h2>Read failed</h2>
         <div class="popup">
-          <header class="popup-header">
-            <span class="popup-title">Site Search</span>
-            <button class="popup-close" type="button" aria-label="Close">×</button>
+          <header>
+            <h1>Site Search</h1>
+            <button type="button" aria-label="Close">×</button>
           </header>
 
-          <p class="label">Search with clipboard contents</p>
-          <p class="empty error">Couldn't read the clipboard.</p>
-          <div class="menu">
+          <p>Search with clipboard contents</p>
+          <p role="status" data-error>Couldn't read the clipboard.</p>
+          <div>
             <button type="button">Try again</button>
           </div>
 
           <hr />
-          <div class="menu-footer">
+          <footer>
             <button type="button">Settings</button>
-          </div>
+          </footer>
         </div>
       </section>
 
       <section class="variant">
         <h2>No sites registered</h2>
         <div class="popup">
-          <header class="popup-header">
-            <span class="popup-title">Site Search</span>
-            <button class="popup-close" type="button" aria-label="Close">×</button>
+          <header>
+            <h1>Site Search</h1>
+            <button type="button" aria-label="Close">×</button>
           </header>
 
-          <p class="label">Search with clipboard contents</p>
-          <p class="empty">No search sites yet.</p>
+          <p>Search with clipboard contents</p>
+          <p role="status">No search sites yet.</p>
 
           <hr />
-          <div class="menu-footer">
+          <footer>
             <button type="button">Settings</button>
-          </div>
+          </footer>
         </div>
       </section>
     </main>

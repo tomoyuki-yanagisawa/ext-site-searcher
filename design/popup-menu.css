@@ -22,7 +22,7 @@ body {
   line-height: 1.5;
 }
 
-h1 {
+body > header h1 {
   margin: 0 0 0.25rem;
   font-size: 1.25rem;
   font-weight: 600;
@@ -59,7 +59,7 @@ h1 {
   background: Canvas;
 }
 
-.popup-header {
+.popup header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -68,11 +68,14 @@ h1 {
   border-bottom: 1px solid var(--border);
 }
 
-.popup-title {
+.popup header h1 {
+  margin: 0;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.5;
 }
 
-.popup-close {
+.popup header button {
   display: grid;
   place-items: center;
   width: 1.75rem;
@@ -88,24 +91,24 @@ h1 {
   cursor: pointer;
 }
 
-.popup-close:hover {
+.popup header button:hover {
   background: var(--hover);
   color: CanvasText;
 }
 
-.popup-close:focus-visible {
+.popup header button:focus-visible {
   outline: 2px solid Highlight;
   outline-offset: -2px;
 }
 
-.label {
+.popup header + p {
   margin: 0.75rem 1rem 0.25rem;
   color: GrayText;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-.preview {
+.popup output {
   display: -webkit-box;
   overflow: hidden;
   margin: 0 1rem 0.75rem;
@@ -120,14 +123,36 @@ h1 {
   -webkit-line-clamp: 2;
 }
 
-.menu {
+.popup p[role="status"] {
+  margin: 0 1rem 0.75rem;
+  padding: 0.75rem 0.625rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.375rem;
+  color: GrayText;
+  text-align: center;
+}
+
+.popup p[role="status"][data-error] {
+  color: ActiveText;
+}
+
+.popup > div {
+  padding: 0 0.5rem;
+}
+
+.popup ul {
   margin: 0;
   padding: 0 0.5rem;
   list-style: none;
 }
 
-.menu button,
-.menu-footer button {
+.popup footer {
+  padding: 0 0.5rem 0.5rem;
+}
+
+.popup ul button,
+.popup footer button,
+.popup > div button {
   width: 100%;
   padding: 0.5rem 0.625rem;
   border: 0;
@@ -139,45 +164,30 @@ h1 {
   cursor: pointer;
 }
 
-.menu button:hover,
-.menu-footer button:hover {
+.popup ul button:hover,
+.popup footer button:hover,
+.popup > div button:hover {
   background: var(--hover);
 }
 
-.site-icon {
+.popup button > img {
   width: 1rem;
   height: 1rem;
   margin-inline-end: 0.5rem;
   vertical-align: middle;
 }
 
-.menu button:focus-visible,
-.menu-footer button:focus-visible {
+.popup ul button:focus-visible,
+.popup footer button:focus-visible,
+.popup > div button:focus-visible {
   outline: 2px solid Highlight;
   outline-offset: -2px;
 }
 
-hr {
+.popup hr {
   margin: 0.5rem 0.75rem;
   border: 0;
   border-top: 1px solid var(--border);
-}
-
-.menu-footer {
-  padding: 0 0.5rem 0.5rem;
-}
-
-.empty {
-  margin: 0 1rem 0.75rem;
-  padding: 0.75rem 0.625rem;
-  border: 1px dashed var(--border);
-  border-radius: 0.375rem;
-  color: GrayText;
-  text-align: center;
-}
-
-.empty.error {
-  color: ActiveText;
 }
 
 @media (max-width: 40rem) {
